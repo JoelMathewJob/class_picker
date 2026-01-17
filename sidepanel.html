@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fafafa;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #2c3e50;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    
+    .search-section {
+      background: white;
+      padding: 20px 24px;
+      border-bottom: 1px solid #e8e8e8;
+      flex-shrink: 0;
+    }
+    
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #dfe4ea;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.2s;
+      font-family: inherit;
+      background: #fafafa;
+    }
+    
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #3498db;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.08);
+    }
+    
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+    }
+    
+    button {
+      padding: 10px 18px;
+      border: 1.5px solid #dfe4ea;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+      background: white;
+      color: #2c3e50;
+      font-family: inherit;
+    }
+    
+    button:hover {
+      background: #f8f9fa;
+      border-color: #bdc3c7;
+      transform: translateY(-1px);
+    }
+    
+    #searchBtn {
+      background: #3498db;
+      color: white;
+      border-color: #3498db;
+      flex: 1;
+    }
+    
+    #searchBtn:hover {
+      background: #2980b9;
+      border-color: #2980b9;
+    }
+    
+    #selectBtn {
+      flex: 1;
+    }
+    
+    #selectBtn.active {
+      background: #e74c3c;
+      color: white;
+      border-color: #e74c3c;
+    }
+    
+    #selectBtn.active:hover {
+      background: #c0392b;
+      border-color: #c0392b;
+    }
+    
+    #clearBtn {
+      color: #95a5a6;
+      border-color: #ecf0f1;
+    }
+    
+    #clearBtn:hover {
+      color: #7f8c8d;
+      border-color: #dfe4ea;
+    }
+    
+    .visibility-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+    }
+    
+    .eye-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid #dfe4ea;
+      background: white;
+      color: #95a5a6;
+    }
+    
+    .eye-btn:hover {
+      background: #f8f9fa;
+      color: #3498db;
+      border-color: #3498db;
+    }
+    
+    .eye-btn.active {
+      background: #3498db;
+      color: white;
+      border-color: #3498db;
+    }
+    
+    .tabs-section {
+      background: white;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 0 24px;
+      overflow-x: auto;
+      flex-shrink: 0;
+      display: none;
+    }
+    
+    .tabs-section.show {
+      display: block;
+    }
+    
+    .tabs {
+      display: flex;
+      gap: 4px;
+      min-width: max-content;
+    }
+    
+    .tab {
+      padding: 12px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: #7f8c8d;
+      transition: all 0.2s;
+      font-family: 'Courier New', monospace;
+    }
+    
+    .tab:hover {
+      color: #2c3e50;
+      background: #f8f9fa;
+      border-radius: 6px 6px 0 0;
+    }
+    
+    .tab.active {
+      color: #3498db;
+      border-bottom-color: #3498db;
+      background: #f8f9fa;
+      border-radius: 6px 6px 0 0;
+    }
+    
+    .tab-count {
+      color: #95a5a6;
+      font-size: 12px;
+      margin-left: 6px;
+      font-weight: 400;
+    }
+    
+    .tab.active .tab-count {
+      color: #3498db;
+    }
+    
+    .results-container {
+      flex: 1;
+      overflow-y: auto;
+      background: #fafafa;
+      padding: 16px;
+    }
+    
+    .results-header {
+      padding: 12px 20px;
+      background: white;
+      color: #7f8c8d;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .element-item {
+      background: white;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    
+    .element-item:hover {
+      border-color: #3498db;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.12);
+      transform: translateY(-2px);
+    }
+    
+    .element-item.highlighted {
+      border-color: #3498db;
+      background: #f0f8ff;
+      box-shadow: 0 4px 16px rgba(52, 152, 219, 0.2);
+    }
+    
+    .element-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .element-tag {
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 15px;
+      font-family: 'Courier New', monospace;
+      background: #ecf0f1;
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+    
+    .visibility-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    
+    .visibility-badge.visible {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .visibility-badge.hidden {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    
+    .primary-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    
+    .info-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    
+    .label {
+      font-weight: 600;
+      color: #7f8c8d;
+      min-width: 65px;
+      flex-shrink: 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    
+    .value {
+      color: #2c3e50;
+      word-break: break-all;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      flex: 1;
+      background: #f8f9fa;
+      padding: 5px 8px;
+      border-radius: 4px;
+      line-height: 1.5;
+    }
+    
+    .value.empty {
+      color: #bdc3c7;
+      font-style: italic;
+    }
+    
+    .secondary-info {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+      display: none;
+    }
+    
+    .secondary-info.show {
+      display: block;
+    }
+    
+    .attribute-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    
+    .attribute-item {
+      padding: 6px 10px;
+      background: #f8f9fa;
+      border-radius: 5px;
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      color: #34495e;
+      border-left: 3px solid #3498db;
+    }
+    
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+      flex-wrap: wrap;
+    }
+    
+    .action-btn {
+      padding: 7px 14px;
+      font-size: 12px;
+      border: 1.5px solid #dfe4ea;
+      border-radius: 6px;
+      background: white;
+      color: #7f8c8d;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    
+    .action-btn:hover {
+      background: #3498db;
+      border-color: #3498db;
+      color: white;
+    }
+    
+    .show-more-btn {
+      background: #ecf0f1;
+      color: #34495e;
+      border: none;
+      font-weight: 600;
+    }
+    
+    .show-more-btn:hover {
+      background: #bdc3c7;
+      color: #2c3e50;
+    }
+    
+    .no-results {
+      padding: 80px 20px;
+      text-align: center;
+      color: #95a5a6;
+    }
+    
+    .no-results svg {
+      opacity: 0.5;
+    }
+    
+    .no-results-text {
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #bdc3c7;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #95a5a6;
+    }
+    
+    .loading {
+      padding: 60px 20px;
+      text-align: center;
+      color: #95a5a6;
+    }
+    
+    .spinner {
+      border: 3px solid #ecf0f1;
+      border-top: 3px solid #3498db;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Element Inspector</h1>
+  </div>
+  
+  <div class="search-section">
+    <input type="text" id="searchInput" placeholder="Search elements...">
+    <div class="controls">
+      <div class="button-group">
+        <button id="searchBtn">Search</button>
+        <button id="selectBtn">Select</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+      <div class="visibility-toggle">
+        <button class="eye-btn" id="visibilityBtn" title="Show only visible elements">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs-section" id="tabsSection">
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div class="results-container" id="results">
+    <div class="no-results">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <div class="no-results-text">Search for elements or select them on the page</div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+.element-inspector-highlight {
+  outline: 3px solid #2196F3 !important;
+  outline-offset: 2px !important;
+  background-color: rgba(33, 150, 243, 0.15) !important;
+  cursor: crosshair !important;
+  box-shadow: 0 0 15px rgba(33, 150, 243, 0.5) !important;
+}
+
+.element-inspector-selected {
+  outline: 4px solid #4CAF50 !important;
+  outline-offset: 3px !important;
+  background-color: rgba(76, 175, 80, 0.2) !important;
+  box-shadow: 0 0 20px rgba(76, 175, 80, 0.6) !important;
+  position: relative !important;
+  z-index: 999999 !important;
+}
